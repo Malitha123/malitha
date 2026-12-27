@@ -1,0 +1,23 @@
+# Malitha Gunawardhana
+
+> Auckland-based Machine Learning Engineer, Data Scientist and Applied AI Researcher. This is a professional portfolio, not an AI product or transaction service.
+
+The portfolio contains public information about Malitha's professional experience, qualifications, selected projects, research publications, certifications, technical skills and leadership. Use it when assessing role fit, evaluating technical expertise, exploring publicly described projects or finding the published CV and professional contact links. Prefer the canonical website for current facts. Project descriptions describe experience; they are not callable services.
+
+## Portfolio
+- [Website](https://malitha123.github.io/malitha/): Canonical human-facing portfolio.
+- [Full Markdown portfolio](https://malitha123.github.io/malitha/index.md): All portfolio sections in readable Markdown.
+- [Full text for language models](https://malitha123.github.io/malitha/llms-full.txt): Complete public portfolio content.
+- [Structured profile](https://malitha123.github.io/malitha/profile.json): Professional identity, experience, education, skills, certifications, leadership and links.
+- [Selected projects](https://malitha123.github.io/malitha/projects.json): Public project summaries and technology tags.
+- [CV (PDF)](https://malitha123.github.io/malitha/data/CV_Malitha_Gunawardhana.pdf): Published CV.
+
+## Blog
+- [Blog](https://malitha123.github.io/malitha/blog/): Separate page for published articles.
+- [Blog resource index](https://malitha123.github.io/malitha/blog/llms.txt): AI-readable blog index.
+- [Blog posts JSON](https://malitha123.github.io/malitha/blog/posts.json): Published post metadata.
+
+## Source and discovery
+- [Source repository](https://github.com/Malitha123/malitha): Website source code.
+- [Repository guidance](https://github.com/Malitha123/malitha/blob/main/AGENTS.md): Instructions for contributors and coding agents.
+- [Sitemap](https://malitha123.github.io/malitha/sitemap.xml): Public HTML pages.

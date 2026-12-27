@@ -1,0 +1,30 @@
+{
+  "name": "Malitha Gunawardhana Blog",
+  "url": "https://malitha123.github.io/malitha/blog/",
+  "description": "Machine learning, applied AI, data science and software engineering.",
+  "posts": [
+    {
+      "title": "From Rules to Foundation Models in Bank Fraud Detection",
+      "description": "An overview of the evolution of bank fraud detection, from rule-based systems and classical machine learning to modern foundation models.",
+      "url": "https://app.notion.com/p/From-rules-to-foundation-models-in-bank-fraud-detection-438625f960f2816fab20cde1f0fc8d58"
+    },
+    {
+      "title": "Agentic AI MOOC (Fall 2025)",
+      "description": "Reflections on learning to design and evaluate autonomous AI systems, including reasoning, planning, multi-agent coordination, reliability and safety.",
+      "url": "https://medium.com/@malithagunawardhana96/agentic-ai-mooc-fall-2025-e4ee4a2fb862",
+      "datePublished": "2026-01-01"
+    },
+    {
+      "title": "Discovering the LLM Agents MOOC",
+      "description": "A personal account of exploring LLM agents through UC Berkeley’s course, covering foundational concepts, practical labs, robotics and simulations.",
+      "url": "https://medium.com/@malithagunawardhana96/discovering-the-llm-agents-mooc-3e51a1900305",
+      "datePublished": "2024-11-14"
+    },
+    {
+      "title": "Finding Distribution Similarity Between Two Datasets",
+      "description": "Explores how to assess the similarity of statistical distributions across two datasets, a useful consideration in data analysis and machine learning.",
+      "url": "https://medium.com/illumination/finding-distribution-similarity-between-two-datasets-95c6d0253e0f"
+    }
+  ],
+  "last_modified": "2026-12-27"
+}

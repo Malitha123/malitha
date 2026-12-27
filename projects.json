@@ -1,0 +1,127 @@
+{
+  "source": "https://malitha123.github.io/malitha/#projects",
+  "last_modified": "2026-12-27",
+  "projects": [
+    {
+      "title": "Multilingual Enterprise Knowledge Assistant",
+      "category": "Enterprise RAG · Multilingual AI · Knowledge Management",
+      "description": "Developed a multilingual document retrieval and question-answering system for organisational knowledge management, enabling English-language queries across documents in multiple languages. The solution incorporates PDF ingestion, OCR for scanned documents, semantic retrieval, document-level access controls, source references and auditability.",
+      "topics": [
+        "RAG",
+        "Multilingual Embeddings",
+        "OCR",
+        "Document Retrieval",
+        "Access Control"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Intelligent IT Support & Workflow Automation",
+      "category": "Agentic AI · Multi-Agent Systems · Enterprise Automation",
+      "description": "Designed agentic AI and multi-agent workflows for enterprise IT support and process automation, combining specialised agents, tool execution, contextual retrieval, task routing and escalation to support complex operational requests.",
+      "topics": [
+        "Agentic AI",
+        "LangGraph",
+        "Multi-Agent Systems",
+        "MCP",
+        "Workflow Automation"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Multimodal Clinical Assessment Platform",
+      "category": "Multimodal AI · Healthcare · Clinical Documentation",
+      "description": "Developing an AI-assisted clinical assessment MVP for structured documentation and interview summarisation, exploring multimodal inputs and domain-specific prompts with clinician review and privacy considerations.",
+      "topics": [
+        "Multimodal AI",
+        "LLMs",
+        "Healthcare AI",
+        "Human Review",
+        "Data Privacy"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "ClaimLoop",
+      "category": "Document AI · Human-in-the-Loop · Backend Systems",
+      "description": "Built a production-ready human-in-the-loop insurance claims workflow that extracts structured fields from PDFs with vision-capable LLMs, assigns confidence scores and routes uncertain cases to reviewers. Added PostgreSQL-backed task coordination, correction history, FastAPI and React services, concurrency safeguards, automated tests and Docker-based deployment.",
+      "topics": [
+        "Document AI",
+        "FastAPI",
+        "PostgreSQL",
+        "React",
+        "Docker",
+        "Testing"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Healthcare Voice & Chat Assistant",
+      "category": "Agentic AI · RAG · Voice · Cloud",
+      "description": "Built an end-to-end text and voice healthcare assistant that answers hospital-information queries and supports appointment/CRM workflows. The system combines LangGraph agents, MCP tools, Qdrant/pgvector RAG, multi-layer memory, Redis background processing, streaming voice with LiveKit/Deepgram/ElevenLabs, Langfuse observability and AWS deployment.",
+      "topics": [
+        "LangGraph",
+        "MCP",
+        "Qdrant",
+        "pgvector",
+        "Langfuse",
+        "AWS ECS/Fargate"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Industrial Defect Inspection & Safety Analytics",
+      "category": "Computer Vision · Industrial Inspection · Workplace Safety",
+      "description": "Developed and explored computer vision solutions for industrial defect inspection, workplace risk detection and anomaly identification. Projects include container and fabric defect assessment, object detection and tracking for warehouse safety, and event verification to reduce unnecessary alerts.",
+      "topics": [
+        "Computer Vision",
+        "Object Detection",
+        "Anomaly Detection",
+        "Visual Inspection",
+        "Object Tracking"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Hospitality Demand Forecasting & Analytics",
+      "category": "Data Science · Forecasting · Business Intelligence",
+      "description": "Developed predictive analytics and business intelligence solutions for hospitality operations, including booking-pace analysis, demand forecasting, event-informed modelling and interactive dashboards for management, sales and marketing.",
+      "topics": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "Forecasting",
+        "Power BI"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "Foundation Model Fine-Tuning & Domain Adaptation",
+      "category": "Foundation Models · Fine-Tuning · Multimodal · GraphRAG",
+      "description": "Fine-tuned an open-source instruction-tuned language model using parameter-efficient 4-bit QLoRA supervised fine-tuning, evaluated it with automated metrics, LLM-as-a-Judge and safety red-team testing, and built multimodal text-to-image retrieval and a knowledge-graph RAG prototype for multi-hop reasoning.",
+      "topics": [
+        "Fine-Tuning",
+        "Quantisation",
+        "Hugging Face",
+        "Multimodal Retrieval",
+        "Neo4j",
+        "GraphRAG"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    },
+    {
+      "title": "ChurnOps",
+      "category": "Data Science · Data Engineering · MLOps",
+      "description": "Built an end-to-end customer churn prediction and MLOps system spanning data validation, preprocessing, model selection and evaluation through batch and Kafka-based streaming inference. Added PySpark pipelines, MLflow tracking and model registration, Airflow orchestration, drift monitoring, PostgreSQL/RDS analytics writes and Dockerised AWS deployment.",
+      "topics": [
+        "PySpark",
+        "Kafka",
+        "MLflow",
+        "Airflow",
+        "Docker",
+        "AWS"
+      ],
+      "source": "https://malitha123.github.io/malitha/#projects"
+    }
+  ]
+}

@@ -1,200 +1,169 @@
-\documentclass[a4paper,10pt]{article}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=0.35in,bottom=0.22in,left=0.89in,right=0.89in]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Calibri}{\setmainfont{Calibri}}{\setmainfont{Carlito}}
+\usepackage[protrusion=false]{microtype}
 \usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{ragged2e}
-\usepackage[none]{hyphenat}
 \usepackage{needspace}
-\usepackage{hyperref}
-\input{glyphtounicode}
-
-\hypersetup{colorlinks=true,linkcolor=blue,filecolor=magenta,urlcolor=black,pdftitle={Malitha Gunawardhana - CV},pdfpagemode=UseNone}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.70in}
-\addtolength{\textheight}{1.38in}
-\urlstyle{same}
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-\pdfgentounicode=1
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+\definecolor{cvblue}{HTML}{0070C0}
+\definecolor{cvrule}{HTML}{222222}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\tolerance=2500
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=1.3em,itemsep=1.35pt,topsep=2.4pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\normalsize\bfseries\color{cvblue}}{}{0pt}{\MakeUppercase}[\vspace{1.5pt}\color{cvrule}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{5.3pt}
+\newcommand{\orgrole}[2]{%
+  \Needspace{8\baselineskip}%
+  \vspace{7.5pt}%
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+  \textbf{#1} & #2
+  \end{tabularx}\vspace{-1pt}
 }
-\newcommand{\resumeExperience}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#3} & #4 \\
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
+\newcommand{\organization}[2]{%
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+  #1 & \textit{#2}
+  \end{tabularx}\vspace{0.5pt}
 }
-\newcommand{\resumeExperienceLong}[4]{
-  \vspace{-2pt}\item
-    \begin{tabularx}{0.97\textwidth}[t]{@{}Xr@{}}
-      \textbf{#3} & #4 \\
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabularx}\vspace{-7pt}
+\newcommand{\edu}[4]{%
+  \Needspace{4\baselineskip}%
+  \vspace{7pt}%
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+  \textbf{#1} & #2 \\
+  #3 & \textit{#4}
+  \end{tabularx}\vspace{0.6pt}
 }
-\newcommand{\resumeEducation}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+\newcommand{\project}[2]{%
+  \Needspace{4\baselineskip}%
+  \vspace{5pt}%
+  \begin{tabularx}{\textwidth}{@{}X@{}}
+  \textbf{#1}\\[-1pt]
+  \textit{#2}
+  \end{tabularx}\vspace{0.6pt}
 }
-\newcommand{\resumeProject}[3]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \\
-    \end{tabular*}\vspace{-7pt}
-}
-\newcommand{\resumeProjectHeading}[2]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      #1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
-}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in,label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItem}[1]{\item \small #1}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0.5pt,parsep=0pt,topsep=1.0pt,partopsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5.5pt}}
-
 \begin{document}
-
+\fontsize{11}{12.2}\selectfont
 \begin{center}
-  \textbf{\Huge \scshape Malitha Gunawardhana} \\[2mm]
-  \footnotesize
-  021 287 7840 ~\textbar~ Auckland, New Zealand
-  ~\textbar~ \href{mailto:malithagunawardhana96@gmail.com}{malithagunawardhana96@gmail.com}
-  ~\textbar~ \href{https://www.linkedin.com/in/malitha-gunawardhana/}{LinkedIn}
-  ~\textbar~ \href{https://github.com/Malitha123}{GitHub}
-  ~\textbar~ \href{https://malitha123.github.io/malitha/}{Website}
-  ~\textbar~ \href{https://scholar.google.com/citations?user=tsvNezcAAAAJ}{Google Scholar}
-  \vspace{-2pt}
+{\fontsize{23}{25}\selectfont\bfseries\color{cvblue} Malitha Gunawardhana}\par
+{\color{cvrule}\rule{\linewidth}{0.8pt}}\par
+{ Auckland, New Zealand}\par
+{\fontsize{11}{11.3}\selectfont
+0212 877 840 \;|\;
+\href{mailto:malithagunawardhana96@gmail.com}{malithagunawardhana96@gmail.com} \;|\;
+\href{https://www.linkedin.com/in/malitha-gunawardhana/}{LinkedIn} \;|\;
+\href{https://github.com/Malitha123}{GitHub} \;|\;
+\href{https://malitha123.github.io/malitha/}{Website}}
 \end{center}
 
+
 \section{Summary}
-\begin{itemize}[leftmargin=0.15in,label={}]
-\item \justifying
-Machine Learning Engineer, AI Engineer and Data Scientist with 5 years of professional experience across machine learning, AI and software engineering, complemented by a PhD in deep learning, computer vision and model reliability. Built end-to-end systems across generative AI, agentic AI, computer vision, time-series and sensor analytics, spanning data preparation, experimentation, APIs, deployment, monitoring and failure analysis. Delivered measurable outcomes including more than 70\% reduction in seismic processing effort, more than 5\% reduction in false alarms across 3,000+ cameras and 90\%+ success in a low-latency production platform. Strong in Python, software engineering, MLOps, cloud deployment, statistical evaluation and stakeholder collaboration. Seeking full-time roles across AI engineering, machine learning, data science and software engineering where I can build reliable, production-focused systems that solve complex real-world problems.
-\end{itemize}
+AI and machine learning engineer and data scientist with 5 years of professional experience in machine learning, AI, and software engineering. Experience developing production ML systems, generative AI applications, agentic workflows, multilingual RAG, computer vision and data analytics. Strong background in Python, APIs, cloud infrastructure and MLOps, translating business requirements into reliable, scalable solutions from data preparation and experimentation to deployment and operational monitoring.
 
 \section{Professional Experience}
-\resumeSubHeadingListStart
-\resumeExperience{Viotel Pty Ltd}{Parnell, Auckland}{Machine Learning Engineer (Part-Time)}{Mar 2026 - Sep 2026}
-\resumeItemListStart
-\resumeItem{Developed and deployed an end-to-end deep-learning system for \textbf{automated seismic phase identification} across \textbf{3,700+ events and 30,000+ station samples}, reducing geophysicists' manual processing time by \textbf{more than 70\%}.}
-\resumeItem{Analysed high-frequency sensor data across \textbf{10+ telecommunications towers}, combining environmental context, controlled experiments and threshold tuning to separate abnormal vibration from normal variation and progress a proof of concept to alpha testing on four towers.}
-\resumeItem{Packaged inference with \textbf{Docker}, automated recurring processing on AWS-hosted data, and performed sensor- and time-stratified failure analysis to distinguish model errors from hardware faults, timing issues and site noise.}
-\resumeItemListEnd
+\orgrole{Data and AI Consultant}{Oct 2026 - Present}
+\organization{Self-Employed}{Auckland, New Zealand}
+\begin{itemize}
+\item Architected and deployed a multilingual enterprise RAG platform for a public-sector client, supporting \textbf{approximately 150 employees and 1,000+ documents} with source citations.
+\item Engineered permission-aware hybrid retrieval, OCR, corporate SSO and document-level access controls, integrating automated document indexing on Google Cloud.
+\item Built an \textbf{agentic AI hospitality and reservation platform for 11 properties}, integrating website chat, WhatsApp and booking workflows; conducted a one-month live customer-facing pilot.
+\item Delivered financial and customer analytics with \textbf{4+ Power BI dashboards}, and evaluated five demand forecasting models, contributing to a \textbf{3.6\% increase in revenue}.
+\item Translate client needs into implementation roadmaps and develop AI agents and backend services with Python, LangGraph, MCP and FastAPI, applying automated testing and evaluation.
+\end{itemize}
 
-\resumeExperienceLong{IPPT-PAN}{Warsaw, Poland}{Machine Learning Engineer \normalfont{\small(remote from Dec 2023)}}{Sep 2022 - Jan 2025}
-\resumeItemListStart
-\resumeItem{Developed deep-learning models for \textbf{breast-tumour segmentation, benign/malignant classification and BI-RADS prediction} using a curated multi-centre dataset of \textbf{3,000+ ultrasound images}, achieving \textbf{more than 86\% Dice} for tumour segmentation.}
-\resumeItem{Built reusable data and ML workflows for sourcing, curation, preprocessing, label/data-quality checks, training and evaluation, converting research notebooks into reproducible \textbf{AWS and Docker-based pipelines}.}
-\resumeItem{Evaluated performance, bias and generalisation across hospitals, datasets, scanner differences and patient subgroups using cross-validation, cross-dataset testing and systematic error analysis.}
-\resumeItemListEnd
+\orgrole{Machine Learning Engineer}{Mar 2026 - Sep 2026}
+\organization{Viotel Pty Ltd}{Auckland, New Zealand}
+\begin{itemize}
+\item Developed and deployed an automated seismic phase-picking pipeline for \textbf{3,700+ events and 30,000+ station samples}, reducing geophysicists' manual processing time by \textbf{over 70\%}.
+\item Engineered Python ETL/ELT and ML workflows for 17 geothermal sensors, integrating AWS-hosted data, quality checks, Docker and scheduled inference against expert labels.
+\item Analysed sensor readings from \textbf{10+ telecommunications towers}, developing anomaly detection logic to distinguish unusual vibration from weather and seasonal changes.
+\end{itemize}
 
-\resumeExperienceLong{Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)}{Abu Dhabi, UAE}{Artificial Intelligence Researcher}{Sep 2022 - Sep 2023}
-\resumeItemListStart
-\resumeItem{Conducted research across \textbf{self-supervised video learning, semi-supervised learning and image-model calibration}, designing controlled experiments and benchmarking methods for generalisation and predictive reliability.}
-\resumeItem{Co-developed a train-time object-detection calibration method that reduced calibration error against baselines on in-domain and out-of-domain benchmarks, resulting in a \textbf{CVPR 2023 publication}.}
-\resumeItemListEnd
+\orgrole{Senior Data Scientist (Remote from Dec 2023)}{Nov 2023 - Jan 2025}
+\organization{IPPT PAN, Polish Academy of Sciences}{Warsaw, Poland}
+\begin{itemize}
+\item Designed and benchmarked deep-learning architectures for breast-tumour detection, segmentation and classification, evaluating accuracy across hospitals, devices and patient groups.
+\item Adapted the Segment Anything Model using parameter-efficient fine-tuning and LoRA, reducing trainable parameters and computational requirements for medical imaging tasks.
+\item Architected AWS-hosted, Docker-containerised medical imaging research systems, integrating automated data processing, model training, validation, inference and testing.
+\end{itemize}
 
-\resumeExperience{PromiseQ GmbH}{Berlin, Germany}{Machine Learning Engineer}{Jun 2022 - Nov 2022}
-\resumeItemListStart
-\resumeItem{Developed and optimised \textbf{real-time computer-vision models} for an AI-surveillance platform operating across \textbf{3,000+ CCTV cameras}, covering detection, tracking and safety/security use cases.}
-\resumeItem{Reduced false alarms by \textbf{more than 5\%} through model calibration, error analysis, retraining and improvements to detection, tracking and post-processing logic.}
-\resumeItem{Monitored deployed-model performance, input quality, drift, confidence, latency, incidents and model versions; debugged production ML workflows across \textbf{GCP and AWS}, streaming data, APIs and GitHub-based CI/CD.}
-\resumeItemListEnd
+\orgrole{Data Scientist}{Sep 2022 - Nov 2023}
+\organization{IPPT PAN, Polish Academy of Sciences}{Warsaw, Poland}
+\begin{itemize}
+\item Curated and analysed \textbf{3,000+ ultrasound images from approximately 1,800 patients} across five hospitals, investigating data quality, annotation consistency and scanner variability.
+\item Engineered reusable Python and PyTorch workflows for data preparation, model training and evaluation, using patient-level splits to minimise information leakage.
+\item Evaluated performance and clinically relevant failures through confidence intervals, subgroup analysis and statistical testing, communicating findings to clinicians.
+\end{itemize}
 
-\resumeExperience{Xeptagon (Pvt) Ltd}{Colombo, Sri Lanka}{Full-Stack Software Engineer}{Mar 2021 - May 2022}
-\resumeItemListStart
-\resumeItem{Engineered a \textbf{low-latency production domain drop-catching platform} using Go, MongoDB, REST APIs, TypeScript and JavaScript, achieving a \textbf{90\%+ successful domain catch rate} with successful catches completed within approximately \textbf{50 ms} of availability.}
-\resumeItem{Translated ambiguous requirements from CEOs, CTOs and managers into backend services, APIs, database schemas, logging and production tooling while diagnosing live-system behaviour as requirements evolved.}
-\resumeItem{Directed a four-member team across architecture decisions, project planning, technical documentation and code review.}
-\resumeItemListEnd
+\orgrole{Artificial Intelligence Researcher (Concurrent with IPPT PAN)}{Sep 2022 - Sep 2023}
+\organization{Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)}{Abu Dhabi, UAE}
+\begin{itemize}
+\item Developed an AI framework combining knowledge graphs, LLMs and video understanding to generate intelligent action plans for complex tasks from visual information.
+\item Co-developed model calibration methods and contributed to semi-supervised domain generalisation research, evaluating predictive reliability for \href{https://arxiv.org/abs/2306.08271}{\textbf{CVPR 2023}} and \href{https://arxiv.org/abs/2403.11674}{\textbf{CVPR 2024}}.
+\item Led a four-person research team through experimental design, implementation, code reviews and reproducible delivery, and contributed technical course materials.
+\end{itemize}
 
-\resumeExperience{Synergen Technology Labs (Pvt) Ltd}{Colombo, Sri Lanka}{Software Engineer (Intern)}{Jun 2019 - Dec 2019}
-\resumeItemListStart
-\resumeItem{Developed signal-processing and machine-learning pipelines for four-class physiological stress classification, achieving \textbf{more than 90\% accuracy} on a held-out participant test set in an internal proof of concept.}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
+\newpage
+\orgrole{Machine Learning Engineer}{Jun 2022 - Nov 2022}
+\organization{PromiseQ GmbH}{Berlin, Germany}
+\begin{itemize}
+\item Developed real-time computer vision for a platform operating across \textbf{3,000+ CCTV cameras}, reducing false alarms by \textbf{more than 5\%} through calibration and retraining.
+\item Investigated detection failures related to lighting, occlusion, camera placement and motion, translating findings into threshold calibration and deployment recommendations.
+\item Maintained production ML reliability across GCP and AWS through \textbf{unit testing, model monitoring, debugging}, incident investigation and technical documentation.
+\end{itemize}
+
+\orgrole{Full-Stack Software Engineer}{Mar 2021 - May 2022}
+\organization{Xeptagon (Pvt) Ltd}{Colombo, Sri Lanka}
+\begin{itemize}
+\item Architected a low-latency domain platform with \textbf{Go, MongoDB and REST APIs}, achieving a \textbf{90\%+ catch rate}, with successful catches around 50 ms from domain availability.
+\item Developed concurrent backend services and a TypeScript WHOIS engine, using automated testing, logging and monitoring to support reliable production operation.
+\item Worked with CEOs, CTOs and European registry stakeholders to translate evolving requirements and led a four-person team through architecture, implementation and code review.
+\end{itemize}
 
 \section{Education}
-\resumeSubHeadingListStart
-\resumeEducation{University of Auckland}{Auckland, New Zealand}{Doctor of Philosophy \normalfont{\small(Deep Learning, Computer Vision \& Data Science)}}{Dec 2023 - Aug 2026}
-\resumeItemListStart
-\resumeItem{\textbf{Thesis:} Robust, Uncertainty-Aware, and Scalable Deep Learning for Bi-Atrial Segmentation from LGE-MRI in Atrial Fibrillation. \textbf{Award: Health Research Council Scholarship.}}
-\resumeItem{Built the full ML lifecycle across multi-centre clinical datasets, including sourcing and curation, annotation and label-quality assurance, preprocessing, training, experiment tracking, systematic evaluation, reproducibility and failure analysis.}
-\resumeItem{Evaluated robustness, generalisation, uncertainty and model risk under distribution shift using controlled experiments, confidence intervals, statistical testing and clinically meaningful error analysis.}
-\resumeItem{Developed self-supervised representation-learning workflows and reproducible research infrastructure using HPC, multi-GPU training, Docker, automated jobs and version control, collaborating with clinicians and progressing the work to a clinical research prototype.}
-\resumeItemListEnd
+\edu{Doctor of Philosophy (Applied AI \& Data Science)}{Dec 2023 - Aug 2026}{University of Auckland}{Auckland, New Zealand}
+Thesis: Robust, Uncertainty-Aware, and Scalable Deep Learning for Bi-Atrial Segmentation from LGE-MRI in Atrial Fibrillation. Award: Health Research Council Scholarship.\par
+\begin{itemize}
+\item Built the full ML lifecycle across multi-centre data, including sourcing, curation, label-quality checks, preprocessing, training, experiment tracking and evaluation.
+\item Developed 3D cardiac MRI segmentation and self-supervised learning methods with PyTorch, using HPC, multi-GPU computing, Docker and version-controlled experiments.
+\item Evaluated model calibration, robustness, generalisation and failure modes through controlled experiments and statistical comparisons, discussing findings with clinicians.
+\end{itemize}
+\edu{BSc Engineering Hons (Dean's List)}{Jan 2017 - Jul 2021}{University of Moratuwa}{Moratuwa, Sri Lanka}
 
-\resumeEducation{University of Moratuwa}{Moratuwa, Sri Lanka}{B.Sc. Engineering Honours}{Jan 2017 - Jul 2021}
-\resumeSubHeadingListEnd
-
-\section{Selected Technical Projects}
-\resumeSubHeadingListStart
-\resumeProject{Healthcare Voice and Chat Assistant}{Personal Project}{Agentic AI, RAG, APIs, observability and cloud deployment}
-\resumeItemListStart
-\resumeItem{Developed an end-to-end healthcare assistant with a \textbf{FastAPI backend and React/TypeScript interface}, designing LangGraph stateful multi-agent workflows with guardrails, routing, structured outputs, tool calling and MCP integrations.}
-\resumeItem{Integrated \textbf{Qdrant/pgvector RAG}, memory and Redis/Arq background processing, instrumented route/tool/latency behaviour with Langfuse, and deployed with Docker and GitHub Actions CI/CD to \textbf{AWS ECS/Fargate}.}
-\resumeItemListEnd
-
-\resumeProject{ChurnOps: Customer Churn Prediction and MLOps}{Personal Project}{Predictive modelling, data engineering and production ML}
-\resumeItemListStart
-\resumeItem{Built reusable pandas/scikit-learn and PySpark/MLlib pipelines connecting validation, preprocessing, model selection and evaluation to batch and Kafka-based streaming inference, with \textbf{MLflow experiment tracking and model registration}.}
-\resumeItem{Implemented data-quality and drift monitoring, Kafka micro-batch inference, Airflow DAGs and Dockerised AWS deployment workflows using \textbf{S3, ECR, ECS/Fargate, RDS and CloudFormation}.}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
+\section{Selected Project}
+\project{ChurnOps: Customer Churn Prediction and MLOps}{Predictive modelling, data engineering and ML deployment}
+\begin{itemize}
+\item Built customer churn prediction workflows with pandas, scikit-learn and PySpark, covering data validation, feature engineering, model selection and batch or streaming inference.
+\item Integrated \textbf{MLflow} experiment tracking, model registration and quality gates with statistical drift monitoring, orchestrating scheduled training and scoring using Airflow.
+\item Implemented Kafka micro-batch inference with PostgreSQL and dead-letter handling, and built Docker and AWS deployment workflows for reproducible scoring and monitoring.
+\end{itemize}
 
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in,label={}]
-\small{\item{
-\textbf{Programming Languages}{: Python, SQL, Go, TypeScript, JavaScript, Bash, MATLAB, R} \\
-\textbf{Machine Learning}{: PyTorch, TensorFlow, scikit-learn, Computer Vision, Medical Imaging, Time-Series Modelling, Anomaly Detection, Self-/Semi-Supervised Learning, Model Calibration} \\
-\textbf{Generative AI and LLMs}{: Hugging Face Transformers, RAG, LangChain, LangGraph, MCP, Tool Calling, Structured Outputs, LLM Evaluation, LoRA/QLoRA, GraphRAG, Qdrant, pgvector, Langfuse} \\
-\textbf{Data and Distributed Computing}{: PySpark/MLlib, Kafka, Airflow, PostgreSQL/RDS, Redis, MongoDB} \\
-\textbf{Data Analytics and BI}{: Power BI, Excel, Statistical Analysis, Hypothesis Testing, Data Visualisation, Data Quality Assurance} \\
-\textbf{Developer and AI Tools}{: Docker, AWS, GCP, Azure, MLflow, FastAPI, REST APIs, GitHub Actions, Git, Linux, Jira, Confluence} \\
-\textbf{Technical Domains}{: Deep Learning, Generative AI, Agentic AI, Computer Vision, MLOps, Model Deployment and Monitoring, Signal Processing, Predictive Modelling, Robustness and Generalisation}
+{\item{
+\textbf{Programming Languages}{: \textbf{Python, SQL}, Go, JavaScript, TypeScript, Bash, MATLAB, R} \\
+\textbf{Machine Learning}{: PyTorch, TensorFlow, scikit-learn, YOLO, SAM, Predictive Modelling} \\
+\textbf{Generative AI and LLMs}{: \textbf{AI Agents, RAG, LangGraph, MCP}, LangChain, QLoRA, Gemini, n8n} \\
+\textbf{Data and Distributed Computing}{: AWS, GCP, Azure, Databricks, PySpark, Kafka, Airflow, MLflow} \\
+\textbf{Data Analytics and BI}{: Power BI, Excel, Pandas, NumPy, Forecasting, Statistical Analysis} \\
+\textbf{Developer and AI Tools}{: Node.js, React, FastAPI, REST APIs, Docker, Kubernetes, Git, GitHub Actions, CI/CD, Claude, ChatGPT, Codex, Microsoft Copilot} \\
+\textbf{Technical Domains}{: Computer Vision, Data Engineering, MLOps, LLMOps, Integration, Responsible AI}
 }}
 \end{itemize}
 
 \section{Service and Leadership}
-\resumeSubHeadingListStart
-\resumeProjectHeading{\textbf{Auckland Bioengineering Institute, University of Auckland}}{2024 -- 2026}
-\resumeItemListStart
-\resumeItem{Elected Student Council Member representing postgraduate students in institute discussions and student initiatives.}
-\resumeItemListEnd
-\resumeProjectHeading{\textbf{Sustainable Education Foundation}}{2024 -- 2025}
-\resumeItemListStart
-\resumeItem{Mentored students in academic, professional and personal development.}
-\resumeItemListEnd
-\resumeProjectHeading{\textbf{Rotaract Club, University of Moratuwa Alumni}}{2016 -- 2024}
-\resumeItemListStart
-\resumeItem{Vice President, Club Service and former Club Service Director, leading member engagement, fellowship and community initiatives; recipient of multiple Spirit of Service awards.}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
-
+\begin{itemize}
+\item Served as an elected Student Council Member at the Auckland Bioengineering Institute, representing postgraduate students in discussions with academic staff and administration.
+\item Oversaw \textbf{15+ initiatives and 29+ events or project phases} as Vice President for Club Service at the Rotaract Club of Alumni of University of Moratuwa, collaborating across 12+ clubs.
+\item Conducted robotics workshops across \textbf{30+ schools}, engaging \textbf{250+ students} in hands-on STEM learning, and supported robotics competition sponsorship and delivery.
+\end{itemize}
 \end{document}
